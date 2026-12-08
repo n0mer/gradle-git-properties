@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.2
+
+### Fixed
+
+- **`generateGitProperties` now wired to all consumers of `main` resources** ([#306](https://github.com/n0mer/gradle-git-properties/issues/306)) - The plugin registered its output directory as a plain path, so only `processResources` got an explicit dependency. With `java { withSourcesJar() }`, `./gradlew build` failed Gradle validation with `Task ':sourcesJar' uses this output of task ':generateGitProperties' without declaring an explicit or implicit dependency`, and a standalone `./gradlew sourcesJar` produced a jar without `git.properties`. Fixed by registering the directory with `project.files(dir).builtBy(task)`, so every task that reads `main` resources depends on the generator.
+
 ## 4.0.1
 
 ### Fixed
